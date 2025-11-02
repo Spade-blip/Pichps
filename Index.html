@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pich-Ps | Private Server</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #0b1423 0%, #08101e 100%);
+      color: #e4ecff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(15,25,40,0.95);
+      border-bottom: 1px solid #1a2a40;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #4da6ff;
+    }
+
+    nav a {
+      color: #e4ecff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #4da6ff;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .card {
+      background: #0f1c2f;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      color: #4da6ff;
+    }
+
+    .card p {
+      color: #c9d6f2;
+      margin: 10px 0 15px;
+      font-size: 0.9rem;
+    }
+
+    pre {
+      background: #091425;
+      border-radius: 10px;
+      padding: 15px;
+      color: #9ec3ff;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #1e3a5f;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      color: #e4ecff;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .copy-btn:hover {
+      background: #4da6ff;
+      color: #fff;
+    }
+
+    .copied {
+      background: #2ecc71 !important;
+      color: #fff !important;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #0b1528;
+      color: #aab8da;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span>Pich-Ps</span>
+    </div>
+    <nav>
+      <a href="#">Host</a>
+      <a href="https://discord.gg/AnKha9fJ5" target="_blank">Discord</a>
+      <a href="https://chat.whatsapp.com/DyYNzdjbHMN9RIB0g94kDx" target="_blank">WhatsApp</a>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h3>📱 Host Mobile (Android/iOS)</h3>
+      <p>Untuk perangkat Android dan iOS</p>
+      <pre id="mobile-host">https://growsoft.cc/how-to-play/3713</pre>
+      <button class="copy-btn" onclick="copyText('mobile-host', this)">Copy</button>
+    </div>
+
+    <div class="card">
+      <h3>⚡ Power Tunnel</h3>
+      <p>Link untuk Power Tunnel proxy</p>
+      <pre id="power-tunnel">https://gtpshost.com/growsoft.txt</pre>
+      <button class="copy-btn" onclick="copyText('power-tunnel', this)">Copy</button>
+    </div>
+
+    <div class="card">
+      <h3>📱 iOS Surge Configuration</h3>
+      <p>Konfigurasi untuk Surge iOS</p>
+      <pre id="ios-surge">[General]
+bypass-system = true
+
+[Rule]
+FINAL,DIRECT
+
+[Host]
+www.growtopia1.com = 91.134.85.13
+www.growtopia2.com = 91.134.85.13</pre>
+      <button class="copy-btn" onclick="copyText('ios-surge', this)">Copy</button>
+    </div>
+
+    <div class="card">
+      <h3>🖥️ Windows Host File</h3>
+      <p>Untuk sistem operasi Windows</p>
+      <pre id="windows-host">91.134.85.13 growtopia1.com
+91.134.85.13 growtopia2.com
+91.134.85.13 www.growtopia1.com
+91.134.85.13 www.growtopia2.com</pre>
+      <button class="copy-btn" onclick="copyText('windows-host', this)">Copy</button>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2025 Pich-Ps | Community
+  </footer>
+
+  <script>
+    function copyText(id, button) {
+      const text = document.getElementById(id).innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        button.innerText = '✅ Copied!';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.innerText = 'Copy';
+          button.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+  </html>
